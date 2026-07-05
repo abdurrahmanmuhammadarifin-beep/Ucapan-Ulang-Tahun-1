@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Irma Neli</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap');
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    font-family: 'Poppins', sans-serif;
+    background: #fff5f2;
+    color: #4a3241;
+    overflow-x: hidden;
+  }
+
+  /* ===== Elemen dekorasi: awan & bunga (CSS murni, tidak perlu gambar) ===== */
+  .cloud{
+    position:absolute;
+    background:#fff;
+    border-radius:50px;
+    opacity:0.8;
+    filter: blur(1px);
+  }
+  .cloud::before, .cloud::after{
+    content:"";
+    position:absolute;
+    background:#fff;
+    border-radius:50%;
+  }
+  .petal{
+    position:absolute;
+    width:14px;
+    height:14px;
+    background:#ff9eb5;
+    border-radius: 0 50% 50% 50%;
+    opacity:0.7;
+    animation: fall linear infinite;
+  }
+  @keyframes fall{
+    0%{ transform: translateY(-10vh) rotate(0deg); }
+    100%{ transform: translateY(110vh) rotate(360deg); }
+  }
+  /* ===== Foto yang "blend" ke background, ala karakter di poster game ===== */
+  .blend-photo{
+    -webkit-mask-image: radial-gradient(ellipse 60% 75% at center, #000 55%, transparent 90%);
+    mask-image: radial-gradient(ellipse 60% 75% at center, #000 55%, transparent 90%);
+    object-fit: cover;
+    filter: saturate(1.05) contrast(1.03);
+    pointer-events: none;
+  }
+
+  .hero-photo{
+    position: absolute;
+    right: -5%;
+    bottom: 0;
+    width: 55%;
+    max-width: 480px;
+    height: 90%;
+    z-index: 1;
+    opacity: 0.95;
+  }
+
+  .pesan-photo{
+    width: 100%;
+    max-width: 380px;
+    height: 420px;
+    margin: 10px auto 0;
+  }
+
+  .penutup-photo{
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    transform: translateX(-50%);
+    width: 70%;
+    max-width: 420px;
+    height: 75%;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .hills{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height: 120px;
+  }
+
+  section{
+    min-height: 100vh;
+    width: 100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding: 40px 20px;
+    text-align:center;
+  }
+
+  /* ===== NAV DOTS ===== */
+  .nav-dots{
+    position: fixed;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    z-index: 100;
+  }
+  .nav-dots a{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transition: 0.3s;
+  }
+  .nav-dots a:hover{ background: #ff2e63; transform: scale(1.4); }
+
+  /* ===== SECTION 1: HERO ===== */
+  #hero{
+    background: linear-gradient(180deg, #ffd9c9 0%, #ffc6d3 35%, #ffb3c6 65%, #ff9eb5 100%);
+    overflow:hidden;
+  }
+
+  .sun{
+    position:absolute;
+    top: 18%;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, #fff6e0, #ffdca8 70%);
+    border-radius:50%;
+    box-shadow: 0 0 80px 30px #ffe3b355;
+  }
+
+  .eyebrow{
+    letter-spacing: 6px;
+    font-size: 0.8em;
+    color: #b33a5c;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.2s;
+    z-index: 2;
+  }
+
+  h1.title{
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3em, 12vw, 8em);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 4px 25px rgba(179,58,92,0.4);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.5s;
+    z-index: 2;
+  }
+
+  .subtitle{
+    margin-top: 25px;
+    font-size: 1.1em;
+    color: #5a3d45;
+    max-width: 500px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.9s;
+    z-index: 2;
+  }
+
+  .scroll-hint{
+    position: absolute;
+    bottom: 40px;
+    font-size: 0.75em;
+    letter-spacing: 3px;
+    color: #7a4a58;
+    animation: bounce 2s infinite;
+    z-index: 2;
+  }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform: translateY(30px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+  @keyframes bounce{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(8px); }
+  }
+
+  /* ===== SECTION 2: PESAN ===== */
+  #pesan{
+    background: linear-gradient(180deg, #fff5f2, #fff0e9);
+  }
+
+  .section-label{
+    font-family:'Bebas Neue', sans-serif;
+    font-size: clamp(2em, 6vw, 3.5em);
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    color: #4a3241;
+  }
+  .section-label span{ color: #ff6b9d; }
+
+  .message-box{
+    max-width: 650px;
+    font-size: 1.15em;
+    line-height: 1.9;
+    color: #6b4c56;
+    font-weight: 300;
+  }
+
+  .fade-in{
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease;
+  }
+  .fade-in.show{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== SECTION 3: GALERI ===== */
+  #galeri{
+    background: linear-gradient(180deg, #fff0e9, #ffe4ea);
+  }
+
+  .gallery-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    width:100%;
+    margin-top: 30px;
+  }
+
+  .gallery-grid img{
+    width:100%;
+    height: 320px;
+  }
+
+  /* ===== SECTION 4: PENUTUP ===== */
+  #penutup{
+    background: linear-gradient(180deg, #ffe4ea 0%, #ffc6d3 50%, #ffb8c9 100%);
+    overflow: hidden;
+  }
+
+  .final-title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size: clamp(2.5em, 8vw, 5em);
+    color: #4a3241;
+    letter-spacing: 2px;
+    z-index: 2;
+  }
+
+  .final-name{
+    color: #d6336c;
+  }
+
+  button.cta{
+    margin-top: 35px;
+    background: #ff6b9d;
+    border: 2px solid #ff6b9d;
+    color: #fff;
+    padding: 14px 40px;
+    font-size: 0.95em;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    cursor:pointer;
+    transition: 0.4s;
+    z-index: 2;
+  }
+  button.cta:hover{
+    background: #d6336c;
+    border-color: #d6336c;
+    box-shadow: 0 8px 25px rgba(214,51,108,0.4);
+  }
+
+  #secretMsg{
+    display:none;
+    margin-top: 25px;
+    max-width: 500px;
+    color: #7a3b52;
+    font-style: italic;
+    line-height: 1.7;
+    z-index: 2;
+  }
+
+  .credit{
+    margin-top: 60px;
+    font-size: 0.75em;
+    color: #a56b7a;
+    letter-spacing: 2px;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Titik navigasi di kanan layar -->
+  <div class="nav-dots">
+    <a href="#hero"></a>
+    <a href="#pesan"></a>
+    <a href="#galeri"></a>
+    <a href="#penutup"></a>
+  </div>
+
+  <!-- ===== SECTION 1: HERO / PEMBUKA ===== -->
+  <section id="hero">
+    <!-- Dekorasi matahari & awan, murni CSS -->
+    <div class="sun" style="left: 15%;"></div>
+    <div class="cloud" style="width:90px; height:30px; top:15%; left:60%;"></div>
+    <div class="cloud" style="width:60px; height:22px; top:28%; left:78%;"></div>
+    <div class="cloud" style="width:70px; height:25px; top:10%; left:5%;"></div>
+
+    <!-- Bunga yang jatuh perlahan -->
+    <div class="petal" style="left:10%; animation-duration:9s;"></div>
+    <div class="petal" style="left:30%; animation-duration:12s; animation-delay:2s;"></div>
+    <div class="petal" style="left:55%; animation-duration:10s; animation-delay:1s;"></div>
+    <div class="petal" style="left:75%; animation-duration:11s; animation-delay:3s;"></div>
+    <div class="petal" style="left:90%; animation-duration:8s; animation-delay:4s;"></div>
+
+    <!-- Siluet bukit di bawah -->
+    <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0,120 C300,60 500,160 750,100 C1000,40 1200,140 1440,90 L1440,200 L0,200 Z" fill="#ff8fab" opacity="0.6"/>
+      <path d="M0,160 C250,110 550,190 800,140 C1050,90 1250,170 1440,130 L1440,200 L0,200 Z" fill="#ff6b9d" opacity="0.8"/>
+    </svg>
+
+    <!-- Foto utama, "menyatu" ke background seperti karakter poster game -->
+    <img src="foto1.jpg" alt="Irma Neli" class="blend-photo hero-photo">
+
+    <div class="eyebrow">S E L A M A T &nbsp; U L A N G &nbsp; T A H U N</div>
+    <h1 class="title">IRMA<br>NELI</h1>
+    <p class="subtitle">Satu hari untuk merayakan sosok yang bikin hidupku jauh lebih hangat.</p>
+    <div class="scroll-hint">SCROLL ↓</div>
+  </section>
+
+  <!-- ===== SECTION 2: PESAN ===== -->
+  <section id="pesan">
+    <h2 class="section-label fade-in">UNTUK <span>KAMU</span></h2>
+    <!-- GANTI pesan ini dengan kata-katamu sendiri -->
+    <p class="message-box fade-in">
+      Di hari spesial ini, aku cuma mau bilang betapa bersyukurnya aku
+      punya kamu di hidupku. Terima kasih sudah selalu ada, selalu sabar,
+      dan selalu bikin hari-hariku lebih berwarna. Semoga di umur baru ini
+      kamu makin bahagia, makin sehat, dan semua mimpi-mimpi kamu pelan-pelan
+      terwujud. Aku sayang kamu, lebih dari kemarin.
+    </p>
+    <img src="foto2.jpg" alt="Irma Neli" class="blend-photo pesan-photo fade-in">
+  </section>
+
+  <!-- ===== SECTION 3: GALERI FOTO ===== -->
+  <section id="galeri">
+    <h2 class="section-label fade-in">KENANGAN <span>KITA</span></h2>
+    <!-- GANTI nama file foto sesuai punyamu, boleh tambah <img> lagi -->
+    <div class="gallery-grid fade-in">
+      <img src="Foto1.jpeg" alt="Kenangan 1">
+      <img src="Foto2.jpeg" alt="Kenangan 2">
+      <img src="Foto3.jpeg" alt="Kenangan 3">
+      <img src="Foto1.jpeg" alt="Kenangan 4">
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: PENUTUP ===== -->
+  <section id="penutup">
+    <img src="foto4.jpg" alt="Irma Neli" class="blend-photo penutup-photo">
+    <h2 class="final-title fade-in">HAPPY BIRTHDAY,<br><span class="final-name">IRMA NELI</span></h2>
+    <button class="cta fade-in" onclick="bukaPesan()">BUKA PESAN RAHASIA</button>
+    <p id="secretMsg">
+      Selamat ulang tahun lagi, sayang. Aku janji tahun ini bakal jadi tahun
+      terbaik buat kita berdua. I love you, lebih dari kata-kata bisa jelasin. 💕
+    </p>
+    <div class="credit fade-in">MADE WITH LOVE, FOR YOU</div>
+  </section>
+
+<script>
+  // Buka/tutup pesan rahasia di section terakhir
+  function bukaPesan(){
+    var el = document.getElementById("secretMsg");
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+  }
+
+  // Efek fade-in muncul saat elemen kelihatan pas discroll
+  const faders = document.querySelectorAll(".fade-in");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add("show");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  faders.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
